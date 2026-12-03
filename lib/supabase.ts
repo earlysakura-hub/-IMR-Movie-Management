@@ -1,5 +1,5 @@
 /**
- * Author: IMR database module (AI-assisted draft for team review)
+ * Prepared for: Lin Shi (AI-assisted implementation; review before submission)
  * Date: 2026-12-02
  * This module connects browser components to the IMR Supabase project.
  * It reads the project URL and publishable key from environment variables.
