@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Author: IMR authentication module (AI-assisted draft for team review)
+ * Prepared for: Lin Shi (AI-assisted implementation; review before submission)
  * Date: 2026-12-02
  * This component provides a simple sign-in and sign-out interface.
  * It collects an email address and password from the user.
@@ -23,6 +23,7 @@ export default function AuthPanel() {
   // Submit credentials without reloading the page.
   async function handleSignIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setBusy(true);
     setError("");
     try {
@@ -36,6 +37,7 @@ export default function AuthPanel() {
   }
 
   async function handleSignOut() {
+    if (busy) return;
     setBusy(true);
     setError("");
     try {
@@ -69,13 +71,13 @@ export default function AuthPanel() {
           <label className="block">
             Email
             <input className="block w-full rounded border p-2" type="email"
-              autoComplete="email" required value={email}
+              autoComplete="email" required disabled={busy} value={email}
               onChange={(event) => setEmail(event.target.value)} />
           </label>
           <label className="block">
             Password
             <input className="block w-full rounded border p-2" type="password"
-              autoComplete="current-password" required value={password}
+              autoComplete="current-password" required disabled={busy} value={password}
               onChange={(event) => setPassword(event.target.value)} />
           </label>
           <button type="submit" disabled={busy}
