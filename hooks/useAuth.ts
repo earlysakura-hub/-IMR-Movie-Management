@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Author: IMR authentication module (AI-assisted draft for team review)
+ * Prepared for: Lin Shi (AI-assisted implementation; review before submission)
  * Date: 2026-12-02
  * This hook tracks the current Supabase session for React client components.
  * It subscribes to authentication events after the component mounts.
