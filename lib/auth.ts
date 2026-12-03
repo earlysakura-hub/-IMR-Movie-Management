@@ -1,5 +1,5 @@
 /**
- * Author: IMR authentication module (AI-assisted draft for team review)
+ * Prepared for: Lin Shi (AI-assisted implementation; review before submission)
  * Date: 2026-12-02
  * This module handles email and password authentication for the movie application.
  * It accepts login credentials from a client component and sends them to Supabase Auth.
