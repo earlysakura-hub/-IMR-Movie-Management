@@ -1,5 +1,5 @@
 /**
- * Author: IMR database module (AI-assisted draft for team review)
+ * Prepared for: Lin Shi (AI-assisted implementation; review before submission)
  * Date: 2026-12-02
  * This module provides the CRUD operations for the movies table.
  * It accepts movie details and unique identifiers from the user interface.
@@ -22,6 +22,22 @@ export type Movie = MovieInput & {
 
 const columns = "id,title,actors,release_year,created_at";
 
+// Normalize inputs and enforce basic rules even if the form is bypassed.
+// The form team's Zod schema and database constraints remain separate checks.
+function validateMovie(movie: MovieInput): MovieInput {
+  const title = movie.title.trim();
+  const actors = movie.actors.map((actor) => actor.trim());
+  if (!title) throw new Error("Movie title is required.");
+  if (actors.length === 0 || actors.some((actor) => !actor)) {
+    throw new Error("Enter at least one actor and remove blank actor names.");
+  }
+  if (!Number.isInteger(movie.release_year) ||
+      movie.release_year < 1888 || movie.release_year > 2100) {
+    throw new Error("Release year must be an integer between 1888 and 2100.");
+  }
+  return { title, actors, release_year: movie.release_year };
+}
+
 // Read the shared movie catalogue using the current user's session.
 export async function getMovies(): Promise<Movie[]> {
   const client = getSupabase();
@@ -35,7 +51,7 @@ export async function getMovies(): Promise<Movie[]> {
 // Insert a movie and return the generated record.
 export async function addMovie(movie: MovieInput): Promise<Movie> {
   const { data, error } = await getSupabase().from("movies")
-    .insert(movie).select(columns).single();
+    .insert(validateMovie(movie)).select(columns).single();
   if (error) throw new Error(error.message);
   return data as Movie;
 }
@@ -43,7 +59,7 @@ export async function addMovie(movie: MovieInput): Promise<Movie> {
 // Update only the movie matching the given identifier.
 export async function updateMovie(id: string, movie: MovieInput): Promise<Movie> {
   const { data, error } = await getSupabase().from("movies")
-    .update(movie).eq("id", id).select(columns).single();
+    .update(validateMovie(movie)).eq("id", id).select(columns).single();
   if (error) throw new Error(error.message);
   return data as Movie;
 }
