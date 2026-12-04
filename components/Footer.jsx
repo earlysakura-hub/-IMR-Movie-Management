@@ -65,7 +65,7 @@ export default function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="border-t border-slate-800/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} Internet Movies Rental Company (IMR). All rights reserved.</p>
+          <p>&copy; 2026 Internet Movies Rental Company (IMR). All rights reserved.</p>
           <p className="mt-2 sm:mt-0">Internal Database Portal v1.0</p>
         </div>
       </div>
