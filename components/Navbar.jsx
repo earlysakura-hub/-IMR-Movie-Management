@@ -43,12 +43,11 @@ export default function Navbar() {
           </a>
         </nav>
 
-        {/* Placeholder Auth Status Badge (Frontend Only) */}
+        {/* Account navigation */}
         <div className="flex items-center gap-3">
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-900 border border-slate-700 text-slate-300">
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            Staff Mode (Preview)
-          </span>
+          <a href="#account" className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-900 border border-slate-700 text-slate-300">
+            Account
+          </a>
         </div>
 
       </div>
